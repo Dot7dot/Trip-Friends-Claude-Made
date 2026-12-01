@@ -44,6 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .wrap{padding-top:48px;padding-bottom:28px}
 .eyebrow{letter-spacing:.2em;font-size:.85rem;opacity:.9;margin:0}
 h1{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,9vw,3.4rem);line-height:1.2;margin:.3em 0 .2em}
+h1 .sub{display:block;font-weight:700;font-size:.55em;letter-spacing:.3em;margin-top:.25em;opacity:.95}
 .dates{font-size:1.1rem;margin:0 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
 .chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:99px;font-size:.9rem}
@@ -144,6 +145,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 36px
   .photos{grid-template-columns:repeat(4,1fr)}
   .thumbs{grid-template-columns:repeat(6,1fr)}
 }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tag.now{background:#ffb273;color:#2a1300}
+  :root:not([data-theme="light"]) .tag.next{background:#8fd3ee;color:#04202c}
+  :root:not([data-theme="light"]) .tab[aria-selected="true"]{background:#2f7a59;border-color:#2f7a59}
+  :root:not([data-theme="light"]) .closing{background:#2a5c45}
+  :root:not([data-theme="light"]) .item.now .dot{color:#2a1300}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -153,7 +161,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 36px
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">YILAN TRIP · 2026</p>
-    <h1>宜蘭二日遊<br>· 逐鹿中原</h1>
+    <h1>宜蘭二日遊<span class="sub">逐鹿中原</span></h1>
     <p class="dates">12/5（六）– 12/6（日）</p>
     <ul class="chips"><li>🌲 林場</li><li>🏡 安農溪民宿</li><li>🍂 落雨松</li><li>☕ 海邊咖啡</li><li>🎣 卯澳漁村</li></ul>
     <section class="status" id="status" aria-live="polite"><h2>載入中…</h2></section>
@@ -306,10 +314,10 @@ function tick(){
   var ms=Math.max(0,START-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3);
   el.innerHTML='<h2>⏳ 距離出發（12/5 10:30 羅東林業文化園區）還有</h2><div class="cd"><div><b>'+d+'</b><span>天</span></div><div><b>'+h+'</b><span>時</span></div><div><b>'+m+'</b><span>分</span></div><div><b>'+sec+'</b><span>秒</span></div></div>';
  }else if(s.phase==='after'){
-  el.innerHTML='<h2>行程已結束</h2><p>🏠 平安回家，謝謝大家！</p>';
+  el.innerHTML='<h2>旅程圓滿結束</h2><p>🏠 平安回家，謝謝大家！</p>';
  }else{
   var its=DAYS[s.day].items,c=its[s.cur],n=its[s.cur+1];
-  el.innerHTML='<h2>📍 第'+(s.day===1?'一':'二')+'天 · 現在進行中</h2><p><b>'+(c?esc(c.t+' '+c.title):'今天尚未開始')+'</b>'+(n?'<br><small>下一站：'+esc(n.t+' '+n.title)+'</small>':(c?'<br><small>今天行程已到最後一站</small>':''))+'</p>';
+  el.innerHTML='<h2>🧭 旅程進行中 · 第'+(s.day===1?'一':'二')+'天</h2><p><b>'+(c?esc(c.t+' '+c.title):'今天尚未開始')+'</b>'+(n?'<br><small>下一站：'+esc(n.t+' '+n.title)+'</small>':(c?'<br><small>今天行程已到最後一站</small>':''))+'</p>';
   if(!c&&its[0])el.querySelector('p').innerHTML='<b>即將開始：'+esc(its[0].t+' '+its[0].title)+'</b>';
  }
  mark();
